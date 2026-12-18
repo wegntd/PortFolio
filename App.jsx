@@ -1,0 +1,1649 @@
+import React, { useState, useEffect } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  X,
+  Phone,
+  Mail,
+  Send,
+  MessageCircle,
+  Menu,
+  Maximize2,
+  Compass,
+  Layers,
+  Box,
+  PenTool,
+  Layout,
+  Sparkles,
+  CheckCircle2,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
+  SlidersHorizontal
+} from 'lucide-react';
+
+/**
+ * ============================================================================
+ * ORIGINAL POWERPOINT IMAGE INVENTORY (Zero Stock Photography)
+ * Extract your original high-res images from Architecture_Interior_Design_Portfolio.pptx
+ * into public/images/... using the exact paths mapped below.
+ * ============================================================================
+ */
+const CONTACT_CONFIG = {
+  name: 'WEGENE TADESSE',
+  title: 'ARCHITECTURE & INTERIOR DESIGN',
+  phoneDisplay: '+251923678858',
+  phoneRaw: '+251923678858',
+  email: 'tadessewegene@gmail.com',
+  whatsappUrl: 'https://wa.me/251923678858',
+  telegramUrl: 'https://t.me/+251923678858',
+  location: 'Addis Ababa, Ethiopia',
+};
+
+const PROJECTS_DATA = [
+  {
+    id: 'interior-final-project',
+    number: '04',
+    title: 'Residential Interior Design',
+    subtitle: 'Featured Final Course Project',
+    category: 'Interior Design',
+    location: 'Residential Apartment',
+    status: 'Featured Academic Work',
+    area: 'Complete Apartment Interior',
+    coverImage: './images/interior/slide12_living_room.jpg',
+    coverSlide: 'Slide 12',
+    overview:
+      'A complete residential apartment interior emphasizing warm neutral tones, natural light, curved seating geometry, and functional spatial zoning across social, culinary, private, and utility spaces.',
+    concept:
+      'Cohesive material continuity using natural light oak cabinetry, veined quartz/marble surfaces, warm ivory plaster walls, matte charcoal fixtures, and brushed brass accents.',
+    brief:
+      'Develop a fully resolved interior layout balancing compact urban efficiency with serene residential comfort—integrating living, dining, kitchen, master suite, children’s room, home office, and wet zones.',
+    spacePlanning: [
+      { room: 'Master Bedroom', area: '14 m²' },
+      { room: 'Living Room', area: '10 m²' },
+      { room: 'Dining Area', area: '8 m²' },
+      { room: 'Home Office', area: '7 m²' },
+      { room: 'Kitchen', area: '6 m²' },
+      { room: 'Child Bedroom', area: '5 m²' },
+      { room: 'Master Bath', area: '4 m²' },
+      { room: 'Common Bath', area: '2.8 m²' },
+      { room: 'Balcony', area: '2 m²' },
+    ],
+    contribution: [
+      'Complete interior space planning & area scheduling',
+      '3D modeling & scene assembly in Autodesk 3ds Max',
+      'Lighting calibration & photorealistic V-Ray rendering',
+      'Interior architectural sections (Living, Dining, Kitchen, Bath)',
+      'Material & finish palette curation',
+    ],
+    gallery: [
+      {
+        label: 'Main Interior Floor Plan & Zoning',
+        space: 'Floor Plan · Slide 11',
+        src: './images/interior/slide11_floor_plan.jpg',
+        isDrawing: true,
+      },
+      {
+        label: 'Living Room — Curved Bouclé Seating & Daylight',
+        space: 'Living Room · Slide 12',
+        src: './images/interior/slide12_living_room.jpg',
+      },
+      {
+        label: 'Dining Area & Entryway Partition',
+        space: 'Dining Area · Slide 12',
+        src: './images/interior/slide12_dining_area.jpg',
+      },
+      {
+        label: 'L-Shaped Kitchen & Veined Quartz Breakfast Bar',
+        space: 'Kitchen · Slide 13',
+        src: './images/interior/slide13_kitchen.jpg',
+      },
+      {
+        label: 'Master Bedroom (14 m²) — Fluted Wood Panels',
+        space: 'Master Bedroom · Slide 14',
+        src: './images/interior/slide14_master_bedroom.jpg',
+      },
+      {
+        label: 'Children’s Bedroom (5 m²) — Mural & Skylight',
+        space: 'Bedroom · Slide 14',
+        src: './images/interior/slide14_child_bedroom.jpg',
+      },
+      {
+        label: 'Home Office (7 m²) — Backlit Shelving & Desk',
+        space: 'Home Office · Slide 15',
+        src: './images/interior/slide15_home_office.jpg',
+      },
+      {
+        label: 'Master & Common Bath — Vanity & Stacked Laundry',
+        space: 'Bathroom · Slide 15',
+        src: './images/interior/slide15_bathroom.jpg',
+      },
+    ],
+    drawingsNote: 'Includes Main Interior Floor Plan, Zoning Schedule, and Interior Sections (Living/Dining/Kitchen/Bath) from Slide 11.',
+  },
+  {
+    id: 'church-design',
+    number: '01',
+    title: 'Church Architectural Design',
+    subtitle: 'Centralized Liturgical Form',
+    category: 'Architectural Design',
+    location: 'Ethiopia',
+    status: 'Competition Entry · Certificate of Recognition',
+    area: 'Cruciform Site & Plaza',
+    coverImage: './images/church/slide04_exterior_dusk.jpg',
+    coverSlide: 'Slide 04',
+    overview:
+      'A centralized liturgical architectural design exploring cruciform spatial symmetry, arched entrance porticoes, and a prominent drummed dome.',
+    concept:
+      'Rooted in balanced exterior massing and sacred geometry, the proposal organizes outdoor seating plazas symmetrically around the central sanctuary axis.',
+    brief:
+      'Architectural competition entry requiring a dignified exterior silhouette, clear ceremonial circulation, and complete technical documentation.',
+    spacePlanning: [
+      { room: 'Central Sanctuary', area: 'Cruciform Core' },
+      { room: 'Drummed Dome', area: 'Natural Clerestory' },
+      { room: 'Arched Porticoes', area: 'Primary & Side Entries' },
+      { room: 'Exterior Plazas', area: 'Outdoor Seating' },
+    ],
+    contribution: [
+      'Conceptual massing & architectural form development',
+      'Full 2D CAD floor plan, North/South elevations & sections',
+      '3D modeling and exterior daylight / dusk visualization',
+      'Awarded a Certificate of Recognition for the competition entry',
+    ],
+    gallery: [
+      {
+        label: 'Exterior Dusk Visualization',
+        space: 'Exterior · Slide 04',
+        src: './images/church/slide04_exterior_dusk.jpg',
+      },
+      {
+        label: 'Daylight Perspective & Aerial Site',
+        space: 'Aerial · Slide 04',
+        src: './images/church/slide04_aerial_daylight.jpg',
+      },
+      {
+        label: 'Architectural Floor Plan',
+        space: 'Drawing · Slide 05',
+        src: './images/church/slide05_floor_plan.jpg',
+        isDrawing: true,
+      },
+      {
+        label: 'Elevations & Sections (North/South, N-S, W-E)',
+        space: 'Drawing · Slide 05',
+        src: './images/church/slide05_elevations_sections.jpg',
+        isDrawing: true,
+      },
+    ],
+    drawingsNote: 'Includes Architectural Floor Plan, North Elevation, South Elevation, North-South Section & West-East Section from Slide 05.',
+  },
+  {
+    id: 'g2-residence-adama',
+    number: '02',
+    title: 'G+2 Residential Building, Adama',
+    subtitle: 'Efficient Multi-Level Family Residence',
+    category: 'Residential Architecture',
+    location: 'Adama, Ethiopia',
+    status: 'Concept, 3D & Drawings',
+    area: '100 m² Urban Plot',
+    coverImage: './images/g2-adama/slide06_exterior.jpg',
+    coverSlide: 'Slide 06',
+    overview:
+      'Designing an efficient, multi-level family residence on a compact 100 m² urban plot in Adama through clear vertical zoning and articulated balconies.',
+    concept:
+      'Articulated balcony projections create depth and passive solar shading, while laser-cut decorative screening balances privacy with natural airflow and a rooftop pergola extends living space outdoors.',
+    brief:
+      'Maximize habitable space, natural daylight, parking, and outdoor terrace living within a constrained 100 m² urban footprint.',
+    spacePlanning: [
+      { room: 'Ground Floor', area: 'Living, Dining, Kitchen, Parking' },
+      { room: 'First Floor', area: 'Master Suite, Bedrooms, Balconies' },
+      { room: 'Second Floor', area: 'Family/Pray Room & Terraces' },
+      { room: 'Roof Level', area: 'Pergola Lounge & Services' },
+    ],
+    contribution: [
+      'Complete vertical space planning across G+2 and roof levels',
+      'Scale 1:50 architectural floor plans in AutoCAD',
+      'Façade articulation, decorative screen & pergola detailing',
+      'Daytime, evening lighting, and street context 3D views',
+    ],
+    gallery: [
+      {
+        label: 'Primary Exterior Perspective',
+        space: 'Exterior · Slide 06',
+        src: './images/g2-adama/slide06_exterior.jpg',
+      },
+      {
+        label: 'Evening Lighting & Street Context Views',
+        space: 'Perspectives · Slide 07',
+        src: './images/g2-adama/slide07_lighting_context.jpg',
+      },
+      {
+        label: 'Decorative Screen & Rooftop Pergola Lounge',
+        space: 'Details · Slide 07',
+        src: './images/g2-adama/slide07_pergola_screen.jpg',
+      },
+      {
+        label: 'Scale 1:50 Floor Plans (Ground, First, Second, Roof)',
+        space: 'Drawings · Slide 08',
+        src: './images/g2-adama/slide08_floor_plans.jpg',
+        isDrawing: true,
+      },
+    ],
+    drawingsNote: 'Includes Scale 1:50 Ground Floor, First Floor, Second Floor, and Roof Plans from Slide 08.',
+  },
+  {
+    id: 'g1-to-g2-development',
+    number: '03',
+    title: 'G+1 to G+2 Development Proposal',
+    subtitle: 'Mixed Owner-Occupied & Rental Residential',
+    category: 'Residential Design Development',
+    location: 'Urban Residential Site',
+    status: 'Conceptual Client-Driven Proposal',
+    area: 'Multi-Unit Plot',
+    coverImage: './images/g1-to-g2/slide09_exterior.jpg',
+    coverSlide: 'Slide 09',
+    overview:
+      'Evolving an initial client brief from a single-family G+1 home into a G+2 owner-occupied and rental apartment building to introduce long-term rental income without compromising homeowner privacy.',
+    concept:
+      'Independent vertical circulation separates the dedicated ground-floor homeowner residence from upper-level rental apartments, complemented by warm wood-accented façade option studies.',
+    brief:
+      'Original requirement was a G+1 single-family home. After evaluating plot potential and client goals, the proposal was developed into a G+2 mixed-use residential layout.',
+    spacePlanning: [
+      { room: 'Ground Floor', area: 'Homeowner Residence & Parking' },
+      { room: 'First Floor', area: 'Independent Rental Apartments' },
+      { room: 'Second Floor', area: 'Rental Units & Roof Terrace' },
+    ],
+    contribution: [
+      'Client brief evaluation & design development strategy',
+      'First-floor rental apartment spatial layout planning',
+      'Alternative façade material & massing option studies',
+      'Side entry, parking, and aerial rooftop massing views',
+    ],
+    gallery: [
+      {
+        label: 'Proposed G+2 Exterior Massing',
+        space: 'Exterior · Slide 09',
+        src: './images/g1-to-g2/slide09_exterior.jpg',
+      },
+      {
+        label: 'First Floor Plan — Rental Units',
+        space: 'Drawing · Slide 10',
+        src: './images/g1-to-g2/slide10_first_floor_plan.jpg',
+        isDrawing: true,
+      },
+      {
+        label: 'Alternative Façade — Wood Accents & Side Views',
+        space: 'Option Study · Slide 10',
+        src: './images/g1-to-g2/slide10_facade_options.jpg',
+      },
+    ],
+    drawingsNote: 'Includes First Floor Rental Units Plan and Alternative Façade Option Studies from Slide 10.',
+  },
+];
+
+// Dedicated Interior Design Showcase Gallery (Page 5) — Exclusive PPTX Source Paths
+const INTERIOR_CATEGORIES = [
+  'All',
+  'Living Room',
+  'Dining Area',
+  'Kitchen',
+  'Master Bedroom',
+  'Bedroom',
+  'Home Office',
+  'Bathroom',
+];
+
+const INTERIOR_GALLERY = [
+  {
+    id: 'int-1',
+    title: 'Living Room — Curved Bouclé Seating',
+    category: 'Living Room',
+    slide: 'Slide 12',
+    caption: '10 m² · Layered warm textiles, sculpted armchairs & floor-to-ceiling daylight',
+    image: './images/interior/slide12_living_room.jpg',
+    span: 'md:col-span-2 md:row-span-2',
+  },
+  {
+    id: 'int-2',
+    title: 'Dining Area & Entryway Partition',
+    category: 'Dining Area',
+    slide: 'Slide 12',
+    caption: '8 m² · Vertical timber slats, globe pendants & warm cove lighting',
+    image: './images/interior/slide12_dining_area.jpg',
+    span: 'md:col-span-1',
+  },
+  {
+    id: 'int-3',
+    title: 'L-Shaped Kitchen & Breakfast Bar',
+    category: 'Kitchen',
+    slide: 'Slide 13',
+    caption: '6 m² · Light oak cabinetry, veined quartz waterfall counter & LED strips',
+    image: './images/interior/slide13_kitchen.jpg',
+    span: 'md:col-span-1',
+  },
+  {
+    id: 'int-4',
+    title: 'Master Bedroom Suite',
+    category: 'Master Bedroom',
+    slide: 'Slide 14',
+    caption: '14 m² · Fluted wood accent panels, upholstered headboard & ring chandelier',
+    image: './images/interior/slide14_master_bedroom.jpg',
+    span: 'md:col-span-2',
+  },
+  {
+    id: 'int-5',
+    title: 'Children’s Bedroom',
+    category: 'Bedroom',
+    slide: 'Slide 14',
+    caption: '5 m² · Imaginative themed mural & ceiling skylight',
+    image: './images/interior/slide14_child_bedroom.jpg',
+    span: 'md:col-span-1',
+  },
+  {
+    id: 'int-6',
+    title: 'Home Office & Study',
+    category: 'Home Office',
+    slide: 'Slide 15',
+    caption: '7 m² · Built-in backlit shelving & curved oak desk',
+    image: './images/interior/slide15_home_office.jpg',
+    span: 'md:col-span-1',
+  },
+  {
+    id: 'int-7',
+    title: 'Master Bath — Vanity & WC Detail',
+    category: 'Bathroom',
+    slide: 'Slide 15',
+    caption: '4 m² · Marble-effect porcelain tiles, floating vanity & concealed lighting',
+    image: './images/interior/slide15_bathroom.jpg',
+    span: 'md:col-span-1',
+  },
+  {
+    id: 'int-8',
+    title: 'Common Bath & Stacked Laundry',
+    category: 'Bathroom',
+    slide: 'Slide 15',
+    caption: '2.8 m² · Compact wet-zone efficiency with integrated utility alcove',
+    image: './images/interior/slide15_shower_laundry.jpg',
+    span: 'md:col-span-1',
+  },
+];
+
+// Technical Capabilities & Software
+const CAPABILITIES = [
+  {
+    icon: Compass,
+    title: 'Architectural Design',
+    desc: 'Spatial organization, residential planning, massing, and coordinated building design.',
+  },
+  {
+    icon: Layout,
+    title: 'Interior Design',
+    desc: 'Furniture layout, spatial flow, lighting mood, and cohesive residential aesthetics.',
+  },
+  {
+    icon: Layers,
+    title: 'Space Planning',
+    desc: 'Functional zoning, circulation efficiency, and optimal area allocation for compact plots.',
+  },
+  {
+    icon: Box,
+    title: '3D Modeling',
+    desc: 'Detailed exterior and interior scene assembly, custom millwork, and camera staging.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Architectural Visualization',
+    desc: 'Natural and artificial lighting calibration with photorealistic presentation renders.',
+  },
+  {
+    icon: SlidersHorizontal,
+    title: 'Material & Finish Selection',
+    desc: 'Curating tactile palettes across natural woods, stone, plaster, metals, and textiles.',
+  },
+  {
+    icon: PenTool,
+    title: 'Technical Drawing',
+    desc: 'Floor plans, elevations, sections, dimensioning, and organized CAD/BIM drawing sets.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Design Development',
+    desc: 'Translating client briefs into iterative proposals, schedules, and coordinated deliverables.',
+  },
+];
+
+const SOFTWARE_TOOLS = [
+  {
+    num: '01',
+    name: 'Autodesk 3ds Max',
+    role: '3D Modeling & Interior Scenes',
+    desc: 'Detailed interior and exterior modeling, custom millwork, furniture placement, and camera composition.',
+  },
+  {
+    num: '02',
+    name: 'V-Ray',
+    role: 'Photorealistic Rendering & Lighting',
+    desc: 'Natural and artificial lighting simulation, PBR material calibration, and presentation visualizations.',
+  },
+  {
+    num: '03',
+    name: 'Autodesk Revit',
+    role: 'BIM & Spatial Coordination',
+    desc: 'Parametric modeling, interior zoning, schedules, and structured architectural documentation.',
+  },
+  {
+    num: '04',
+    name: 'AutoCAD',
+    role: '2D Drafting & Technical Drawings',
+    desc: 'Floor plans, elevations, sections, dimensioning, and coordinated drawing sets ready for review.',
+  },
+];
+
+export default function App() {
+  const [activePage, setActivePage] = useState('home');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [projectFilter, setProjectFilter] = useState('All');
+  const [interiorFilter, setInteriorFilter] = useState('All');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  // Scroll to top when navigating between pages
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileMenuOpen(false);
+  }, [activePage, selectedProject]);
+
+  // Inject Google Fonts cleanly (Cormorant Garamond + DM Sans)
+  useEffect(() => {
+    const link = document.createElement('link');
+    link.href =
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap';
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, []);
+
+  const navigateTo = (page, project = null) => {
+    setSelectedProject(project);
+    setActivePage(page);
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    const subject = encodeURIComponent(
+      formData.subject || `Portfolio inquiry from ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+
+    // Opens the visitor's default email application. No backend is configured.
+    window.location.href = `mailto:${CONTACT_CONFIG.email}?subject=${subject}&body=${body}`;
+    setFormSubmitted(true);
+  };
+
+  const filteredProjects =
+    projectFilter === 'All'
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === projectFilter);
+
+  const filteredInteriors =
+    interiorFilter === 'All'
+      ? INTERIOR_GALLERY
+      : INTERIOR_GALLERY.filter((item) => item.category === interiorFilter);
+
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'interior', label: 'Interior Design' },
+    { id: 'skills', label: 'Capabilities' },
+    { id: 'contact', label: 'Contact' },
+  ];
+
+  // ============================================================================
+  // SHARED COMPONENTS
+  // ============================================================================
+
+  const Header = () => (
+    <header className="sticky top-0 z-40 w-full bg-[#F5F2EC]/95 backdrop-blur-md border-b border-[#E8E0D5]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        {/* Brand Wordmark */}
+        <button
+          onClick={() => navigateTo('home')}
+          className="text-left group focus:outline-none"
+        >
+          <div className="font-serif text-xl md:text-2xl tracking-[0.14em] text-[#292D30] leading-none">
+            WEGENE TADESSE
+          </div>
+          <div className="text-[10px] tracking-[0.22em] text-[#89958A] uppercase mt-1">
+            Architecture &amp; Interior
+          </div>
+        </button>
+
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center space-x-8">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => navigateTo(item.id)}
+              className={`text-xs uppercase tracking-[0.18em] transition-colors pb-1 border-b ${
+                activePage === item.id || (item.id === 'projects' && activePage === 'project-detail')
+                  ? 'text-[#292D30] border-[#292D30] font-medium'
+                  : 'text-[#66696B] border-transparent hover:text-[#292D30]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden p-2 text-[#292D30] focus:outline-none"
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-[#F5F2EC] border-t border-[#E8E0D5] px-6 py-6 space-y-4">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => navigateTo(item.id)}
+              className={`block w-full text-left text-sm uppercase tracking-[0.2em] py-2 ${
+                activePage === item.id
+                  ? 'text-[#292D30] font-medium'
+                  : 'text-[#66696B]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+
+  const Footer = () => (
+    <footer className="bg-[#292D30] text-[#F5F2EC] pt-20 pb-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+          <div className="md:col-span-5">
+            <h3 className="font-serif text-3xl md:text-4xl font-normal tracking-wide mb-4">
+              Let’s create something <span className="italic text-[#A99884]">meaningful.</span>
+            </h3>
+            <p className="text-sm text-[#E8E0D5]/75 leading-relaxed max-w-md mb-6">
+              An architectural mind with an eye for interior spaces, functionality, and design excellence.
+            </p>
+            <button
+              onClick={() => navigateTo('contact')}
+              className="inline-flex items-center space-x-3 text-xs uppercase tracking-[0.2em] text-[#F5F2EC] border border-[#A99884] px-6 py-3 hover:bg-[#A99884] hover:text-[#292D30] transition-all"
+            >
+              <span>Start a Conversation</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <div className="text-[10px] uppercase tracking-[0.24em] text-[#89958A] mb-4">
+              Navigation
+            </div>
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => navigateTo(item.id)}
+                className="block text-sm text-[#E8E0D5]/80 hover:text-white transition-colors"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="md:col-span-4 space-y-4">
+            <div className="text-[10px] uppercase tracking-[0.24em] text-[#89958A] mb-4">
+              Direct Contact
+            </div>
+            <a
+              href={`tel:${CONTACT_CONFIG.phoneRaw}`}
+              className="flex items-center space-x-3 text-sm text-[#E8E0D5]/90 hover:text-white transition-colors"
+            >
+              <Phone size={15} className="text-[#A99884]" />
+              <span>{CONTACT_CONFIG.phoneDisplay}</span>
+            </a>
+            <a
+              href={`mailto:${CONTACT_CONFIG.email}`}
+              className="flex items-center space-x-3 text-sm text-[#E8E0D5]/90 hover:text-white transition-colors"
+            >
+              <Mail size={15} className="text-[#A99884]" />
+              <span>{CONTACT_CONFIG.email}</span>
+            </a>
+            <div className="flex items-center space-x-3 text-sm text-[#E8E0D5]/80">
+              <MapPin size={15} className="text-[#A99884]" />
+              <span>{CONTACT_CONFIG.location}</span>
+            </div>
+            <div className="pt-3 flex items-center space-x-4 text-[11px] uppercase tracking-[0.18em]">
+              <a
+                href={CONTACT_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#A99884] hover:text-white transition-colors"
+              >
+                WhatsApp
+              </a>
+              <span className="text-white/20">|</span>
+              <a
+                href={CONTACT_CONFIG.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#A99884] hover:text-white transition-colors"
+              >
+                Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#E8E0D5]/50 tracking-wider gap-3">
+          <span>© 2026 {CONTACT_CONFIG.name}. All Rights Reserved.</span>
+          <span>3ds Max · V-Ray · Revit · AutoCAD</span>
+        </div>
+      </div>
+    </footer>
+  );
+
+  // Reusable Architectural Image Frame with graceful fallback to exact PPTX slide label
+  const OriginalSlideImage = ({ src, alt, slideLabel, className = '', isDrawing = false }) => {
+    const [failed, setFailed] = useState(false);
+
+    if (failed || !src) {
+      return (
+        <div
+          className={`w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#E8E0D5]/70 border border-dashed border-[#A99884] ${className}`}
+        >
+          <span className="text-[10px] uppercase tracking-[0.24em] text-[#89958A] mb-2">
+            {slideLabel || 'Original PPTX Image'}
+          </span>
+          <span className="font-serif text-lg md:text-xl text-[#292D30] leading-snug max-w-xs">
+            {alt}
+          </span>
+          <code className="mt-3 text-[10px] text-[#525557] bg-white/70 px-2.5 py-1 break-all">
+            {src}
+          </code>
+        </div>
+      );
+    }
+
+    return (
+      <img
+        src={src}
+        alt={alt}
+        onError={() => setFailed(true)}
+        className={`w-full h-full ${isDrawing ? 'object-contain bg-white p-2' : 'object-cover'} ${className}`}
+      />
+    );
+  };
+
+  // ============================================================================
+  // PAGE 1: HOME
+  // ============================================================================
+  const HomePage = () => (
+    <div className="bg-[#F5F2EC]">
+      {/* Hero Section — Editorial Split Inspired by Reference */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
+            <div className="flex items-center space-x-3">
+              <span className="w-8 h-px bg-[#89958A]" />
+              <span className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] font-medium">
+                {CONTACT_CONFIG.title}
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <h1 className="font-serif text-5xl sm:text-6xl xl:text-7xl font-normal tracking-tight text-[#292D30] leading-[1.03]">
+                {CONTACT_CONFIG.name}
+              </h1>
+              <p className="font-serif italic text-2xl sm:text-3xl text-[#A99884]">
+                Spaces shaped with intention.
+              </p>
+            </div>
+
+            <p className="text-base text-[#525557] leading-relaxed max-w-lg font-light">
+              “Creating thoughtful spaces through architectural vision, functional planning, and refined interior design.”
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                onClick={() => navigateTo('projects')}
+                className="inline-flex items-center space-x-3 bg-[#292D30] text-[#F5F2EC] text-xs uppercase tracking-[0.2em] px-8 py-4 hover:bg-[#89958A] transition-colors"
+              >
+                <span>Explore Portfolio</span>
+                <ArrowRight size={14} />
+              </button>
+              <button
+                onClick={() => navigateTo('contact')}
+                className="inline-flex items-center space-x-2 border border-[#292D30] text-[#292D30] text-xs uppercase tracking-[0.2em] px-7 py-4 hover:bg-[#E8E0D5] transition-colors"
+              >
+                <span>Contact Me</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Hero Visualization — Bold Profile Portrait + Featured Interior Inset */}
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <div className="relative bg-[#292D30] overflow-hidden aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/4] shadow-xl">
+              <OriginalSlideImage
+                src="./images/profile.jpg"
+                alt="Wegene Tadesse — Architecture Graduate & Interior Designer"
+                slideLabel="Bold Portrait · ./images/profile.jpg"
+                className="object-top transition-transform duration-1000 hover:scale-[1.02]"
+              />
+              {/* Subtle editorial overlay frame */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292D30]/85 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[#F5F2EC]">
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.24em] text-[#A99884] mb-1">
+                    Founder &amp; Designer
+                  </div>
+                  <div className="font-serif text-2xl md:text-3xl leading-none">
+                    {CONTACT_CONFIG.name}
+                  </div>
+                  <div className="text-xs text-[#E8E0D5]/75 mt-1.5 font-light">
+                    Architecture Graduate · Interior Designer · 3D Visualization
+                  </div>
+                </div>
+                <button
+                  onClick={() => navigateTo('about')}
+                  className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.18em] border border-[#A99884]/70 px-4 py-2.5 hover:bg-[#A99884] hover:text-[#292D30] transition-colors w-fit"
+                >
+                  <span>About Me</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects Preview Strip */}
+      <section className="bg-white py-20 border-y border-[#E8E0D5]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-2">
+                Selected Works
+              </div>
+              <h2 className="font-serif text-4xl md:text-5xl text-[#292D30]">
+                Curated Projects
+              </h2>
+            </div>
+            <button
+              onClick={() => navigateTo('projects')}
+              className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#292D30] hover:text-[#89958A] transition-colors"
+            >
+              <span>View All Projects</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PROJECTS_DATA.map((project) => (
+              <div
+                key={project.id}
+                onClick={() => navigateTo('project-detail', project)}
+                className="group cursor-pointer flex flex-col bg-[#F5F2EC] border border-[#E8E0D5] overflow-hidden"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#E8E0D5]">
+                  <OriginalSlideImage
+                    src={project.coverImage}
+                    alt={project.title}
+                    slideLabel={`PPTX · ${project.coverSlide}`}
+                    className="transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 flex flex-col flex-1 justify-between">
+                  <div>
+                    <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
+                      <span>{project.category}</span>
+                      <span>{project.number}</span>
+                    </div>
+                    <h3 className="font-serif text-xl text-[#292D30] group-hover:text-[#89958A] transition-colors leading-snug">
+                      {project.title}
+                    </h3>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-[#E8E0D5] flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#292D30]">
+                    <span>{project.location}</span>
+                    <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Brief Philosophy Section */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6">
+            <div className="aspect-[16/11] bg-[#E8E0D5] overflow-hidden">
+              <OriginalSlideImage
+                src="./images/interior/slide12_dining_area.jpg"
+                alt="Interior Design Spatial Quality"
+                slideLabel="Original PPTX · Slide 12"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-6 lg:pl-8 space-y-6">
+            <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A]">
+              Design Approach
+            </div>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#292D30] leading-tight">
+              Designing Spaces.<br />
+              <span className="italic text-[#A99884]">Shaping Experiences.</span>
+            </h2>
+            <p className="text-[#525557] leading-relaxed font-light">
+              I am Wegene Tadesse, an architecture graduate with certified training in interior design. My design approach combines architectural understanding, spatial planning, functionality, and visual refinement.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              {['3ds Max', 'V-Ray', 'Revit', 'AutoCAD'].map((tool) => (
+                <span
+                  key={tool}
+                  className="text-[11px] uppercase tracking-[0.18em] px-4 py-2 bg-[#E8E0D5]/70 text-[#292D30]"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+            <div className="pt-4">
+              <button
+                onClick={() => navigateTo('about')}
+                className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#292D30] border-b border-[#292D30] pb-1 hover:text-[#89958A] hover:border-[#89958A] transition-colors"
+              >
+                <span>More About Me</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  // ============================================================================
+  // PAGE 2: ABOUT ME
+  // ============================================================================
+  const AboutPage = () => (
+    <div className="bg-[#F5F2EC] py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="max-w-3xl mb-16">
+          <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+            About Me
+          </div>
+          <h1 className="font-serif text-5xl md:text-6xl text-[#292D30] leading-tight">
+            Designing Spaces. <span className="italic text-[#A99884]">Shaping Experiences.</span>
+          </h1>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Bold Profile Portrait Frame */}
+          <div className="lg:col-span-5">
+            <div className="aspect-[3/4] bg-[#292D30] relative overflow-hidden shadow-xl">
+              <OriginalSlideImage
+                src="./images/profile.jpg"
+                alt="Wegene Tadesse Studio Portrait"
+                slideLabel="Bold Portrait · ./images/profile.jpg"
+                className="object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292D30]/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-[#F5F2EC]">
+                <div className="font-serif text-2xl md:text-3xl tracking-wide">
+                  {CONTACT_CONFIG.name}
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.22em] text-[#A99884] mt-1">
+                  Architecture Graduate &amp; Interior Designer
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bio & Qualifications */}
+          <div className="lg:col-span-7 space-y-12">
+            <div className="space-y-5">
+              <h2 className="font-serif text-3xl text-[#292D30]">
+                Professional Biography
+              </h2>
+              <p className="text-[#4A4D50] leading-relaxed font-light text-lg">
+                I am Wegene Tadesse, an architecture graduate with certified training in interior design. My design approach combines architectural understanding, spatial planning, functionality, and visual refinement. I am interested in developing spaces that balance practical requirements with aesthetic quality.
+              </p>
+              <p className="text-[#4A4D50] leading-relaxed font-light">
+                Through architectural design, interior visualization, space planning, and project coordination, I work to translate client briefs and spatial opportunities into coherent, livable environments supported by clear technical documentation.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-[#E8E0D5]">
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+                  Education &amp; Training
+                </div>
+                <ul className="space-y-4">
+                  <li>
+                    <div className="font-serif text-xl text-[#292D30]">
+                      Graduated in Architecture
+                    </div>
+                    <p className="text-sm text-[#525557] font-light mt-1">
+                      Architectural planning, building design, spatial organization, and technical documentation.
+                    </p>
+                  </li>
+                  <li>
+                    <div className="font-serif text-xl text-[#292D30]">
+                      Certified in Interior Design
+                    </div>
+                    <p className="text-sm text-[#525557] font-light mt-1">
+                      Space planning, material &amp; finish selection, lighting design, and residential interior visualization.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+                  Professional Interests
+                </div>
+                <ul className="space-y-2.5 text-sm text-[#4A4D50] font-light">
+                  {[
+                    'Architectural Design',
+                    'Interior Design',
+                    'Space Planning',
+                    '3D Visualization',
+                    'Project Coordination',
+                  ].map((interest) => (
+                    <li key={interest} className="flex items-center space-x-3">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#A99884]" />
+                      <span>{interest}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-[#E8E0D5]">
+              <div className="text-[10px] uppercase tracking-[0.24em] text-[#89958A] mb-4">
+                Technical Tools
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {SOFTWARE_TOOLS.map((sw) => (
+                  <div
+                    key={sw.name}
+                    className="bg-white border border-[#E8E0D5] p-4"
+                  >
+                    <div className="font-serif text-lg text-[#292D30]">
+                      {sw.name}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-[0.14em] text-[#89958A] mt-1">
+                      {sw.role}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // ============================================================================
+  // PAGE 3: SELECTED PROJECTS
+  // ============================================================================
+  const ProjectsPage = () => {
+    const categories = [
+      'All',
+      'Architectural Design',
+      'Residential Architecture',
+      'Residential Design Development',
+      'Interior Design',
+    ];
+
+    return (
+      <div className="bg-[#F5F2EC] py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+                Portfolio
+              </div>
+              <h1 className="font-serif text-5xl md:text-6xl text-[#292D30]">
+                Selected Projects
+              </h1>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setProjectFilter(cat)}
+                  className={`text-[11px] uppercase tracking-[0.16em] px-4 py-2 border transition-colors ${
+                    projectFilter === cat
+                      ? 'bg-[#292D30] text-[#F5F2EC] border-[#292D30]'
+                      : 'bg-white text-[#525557] border-[#E8E0D5] hover:border-[#292D30]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Editorial Asymmetrical Project Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+            {filteredProjects.map((project, idx) => (
+              <article
+                key={project.id}
+                onClick={() => navigateTo('project-detail', project)}
+                className={`group cursor-pointer bg-white border border-[#E8E0D5] overflow-hidden flex flex-col ${
+                  idx === 0 && projectFilter === 'All' ? 'md:col-span-2 lg:grid lg:grid-cols-12' : ''
+                }`}
+              >
+                <div
+                  className={`overflow-hidden bg-[#E8E0D5] ${
+                    idx === 0 && projectFilter === 'All'
+                      ? 'lg:col-span-7 aspect-[16/10] lg:aspect-auto'
+                      : 'aspect-[16/11]'
+                  }`}
+                >
+                  <OriginalSlideImage
+                    src={project.coverImage}
+                    alt={project.title}
+                    slideLabel={`PPTX · ${project.coverSlide}`}
+                    className="transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+
+                <div
+                  className={`p-8 md:p-10 flex flex-col justify-between ${
+                    idx === 0 && projectFilter === 'All' ? 'lg:col-span-5' : ''
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#89958A] mb-4">
+                      <span>{project.category}</span>
+                      <span>Project {project.number}</span>
+                    </div>
+                    <h2 className="font-serif text-3xl md:text-4xl text-[#292D30] group-hover:text-[#89958A] transition-colors mb-3">
+                      {project.title}
+                    </h2>
+                    <p className="text-sm text-[#525557] leading-relaxed font-light mb-6">
+                      {project.overview}
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-[#E8E0D5] space-y-3">
+                    <div className="flex items-center justify-between text-xs text-[#66696B]">
+                      <span>{project.location}</span>
+                      <span className="italic">{project.status}</span>
+                    </div>
+                    <div className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#292D30] pt-2">
+                      <span>View Project</span>
+                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // ============================================================================
+  // PAGE 4: PROJECT DETAILS
+  // ============================================================================
+  const ProjectDetailPage = () => {
+    const project = selectedProject || PROJECTS_DATA[0];
+
+    return (
+      <div className="bg-[#F5F2EC] pb-24">
+        {/* Back Nav */}
+        <div className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-6">
+          <button
+            onClick={() => navigateTo('projects')}
+            className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#66696B] hover:text-[#292D30] transition-colors"
+          >
+            <ChevronLeft size={14} />
+            <span>Back to Selected Projects</span>
+          </button>
+        </div>
+
+        {/* Hero Title & Image */}
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="mb-10 max-w-4xl">
+            <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+              Project {project.number} · {project.category}
+            </div>
+            <h1 className="font-serif text-5xl md:text-6xl text-[#292D30] mb-4">
+              {project.title}
+            </h1>
+            <p className="text-lg text-[#525557] font-light">
+              {project.subtitle} — {project.status}
+            </p>
+          </div>
+
+          <div
+            onClick={() => setLightboxImage({ src: project.coverImage, label: project.title })}
+            className="aspect-[16/9] bg-[#E8E0D5] overflow-hidden cursor-zoom-in relative group mb-16"
+          >
+            <OriginalSlideImage
+              src={project.coverImage}
+              alt={project.title}
+              slideLabel={`PPTX · ${project.coverSlide}`}
+            />
+            <div className="absolute bottom-4 right-4 bg-[#292D30]/80 text-white p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+              <Maximize2 size={16} />
+            </div>
+          </div>
+
+          {/* Metadata & Narrative */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-[#E8E0D5]">
+            <div className="lg:col-span-4 space-y-6 bg-white border border-[#E8E0D5] p-8 h-fit">
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#89958A]">Location</div>
+                <div className="text-sm text-[#292D30] mt-1">{project.location}</div>
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#89958A]">Status</div>
+                <div className="text-sm text-[#292D30] mt-1">{project.status}</div>
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#89958A]">Scope / Area</div>
+                <div className="text-sm text-[#292D30] mt-1">{project.area}</div>
+              </div>
+              <div className="pt-4 border-t border-[#E8E0D5]">
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#89958A] mb-3">
+                  Space Planning / Program
+                </div>
+                <ul className="space-y-2 text-xs text-[#4A4D50]">
+                  {project.spacePlanning.map((sp) => (
+                    <li key={sp.room} className="flex justify-between">
+                      <span>{sp.room}</span>
+                      <span className="text-[#89958A] font-medium">{sp.area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-10">
+              <div>
+                <h2 className="font-serif text-3xl text-[#292D30] mb-3">Project Overview</h2>
+                <p className="text-[#4A4D50] leading-relaxed font-light">{project.overview}</p>
+              </div>
+              <div>
+                <h2 className="font-serif text-3xl text-[#292D30] mb-3">Design Brief</h2>
+                <p className="text-[#4A4D50] leading-relaxed font-light">{project.brief}</p>
+              </div>
+              <div>
+                <h2 className="font-serif text-3xl text-[#292D30] mb-3">Design Concept</h2>
+                <p className="text-[#4A4D50] leading-relaxed font-light">{project.concept}</p>
+              </div>
+              <div>
+                <h2 className="font-serif text-3xl text-[#292D30] mb-3">My Contribution</h2>
+                <ul className="space-y-2.5">
+                  {project.contribution.map((item) => (
+                    <li key={item} className="flex items-start space-x-3 text-[#4A4D50] font-light">
+                      <CheckCircle2 size={16} className="text-[#89958A] mt-1 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-[#E8E0D5]/60 p-6 border-l-2 border-[#A99884]">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-[#292D30] font-medium mb-1">
+                  Technical Documentation
+                </div>
+                <p className="text-sm text-[#4A4D50] font-light">{project.drawingsNote}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Project Gallery */}
+          <div className="pt-16">
+            <h2 className="font-serif text-3xl text-[#292D30] mb-8">
+              Project Visualizations
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {project.gallery.map((img, i) => (
+                <figure
+                  key={i}
+                  onClick={() => setLightboxImage(img)}
+                  className="group cursor-zoom-in bg-white border border-[#E8E0D5] overflow-hidden"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-[#E8E0D5]">
+                    <OriginalSlideImage
+                      src={img.src}
+                      alt={img.label}
+                      slideLabel={img.space}
+                      isDrawing={img.isDrawing}
+                      className="transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="p-5 flex items-center justify-between">
+                    <span className="text-sm text-[#292D30]">{img.label}</span>
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#89958A]">
+                      {img.space}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // ============================================================================
+  // PAGE 5: INTERIOR DESIGN SHOWCASE
+  // ============================================================================
+  const InteriorPage = () => (
+    <div className="bg-[#F5F2EC] py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="max-w-3xl mb-12">
+          <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+            Dedicated Showcase
+          </div>
+          <h1 className="font-serif text-5xl md:text-6xl text-[#292D30] mb-4">
+            Interior Design
+          </h1>
+          <p className="text-[#525557] font-light leading-relaxed">
+            A visual editorial gallery presenting residential interior spaces unified by warm light oak, veined stone, soft ivory plaster, and calm architectural lighting.
+          </p>
+        </div>
+
+        {/* Space Filter Tabs */}
+        <div className="flex flex-wrap gap-2 mb-12">
+          {INTERIOR_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setInteriorFilter(cat)}
+              className={`text-[11px] uppercase tracking-[0.16em] px-4 py-2 border transition-colors ${
+                interiorFilter === cat
+                  ? 'bg-[#292D30] text-[#F5F2EC] border-[#292D30]'
+                  : 'bg-white text-[#525557] border-[#E8E0D5] hover:border-[#292D30]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Editorial Gallery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {filteredInteriors.map((item) => (
+            <div
+              key={item.id}
+              onClick={() => setLightboxImage({ src: item.image, label: `${item.title} — ${item.caption}` })}
+              className={`group relative cursor-zoom-in overflow-hidden bg-[#E8E0D5] aspect-[4/3] ${
+                interiorFilter === 'All' ? item.span : ''
+              }`}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292D30]/80 via-[#292D30]/10 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-[#F5F2EC]">
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#A99884] mb-1">
+                  {item.category}
+                </div>
+                <div className="font-serif text-xl">{item.title}</div>
+                <div className="text-xs text-[#E8E0D5]/80 font-light mt-1">{item.caption}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  // ============================================================================
+  // PAGE 6: SKILLS & CAPABILITIES
+  // ============================================================================
+  const SkillsPage = () => (
+    <div className="bg-[#F5F2EC] py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="max-w-3xl mb-16">
+          <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+            Expertise &amp; Workflow
+          </div>
+          <h1 className="font-serif text-5xl md:text-6xl text-[#292D30] mb-4">
+            Skills &amp; Capabilities
+          </h1>
+          <p className="text-[#525557] font-light leading-relaxed">
+            Technical and creative capabilities supporting architectural design, residential interiors, 3D visualization, and project coordination.
+          </p>
+        </div>
+
+        {/* Capabilities Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          {CAPABILITIES.map((cap) => {
+            const Icon = cap.icon;
+            return (
+              <div
+                key={cap.title}
+                className="bg-white border border-[#E8E0D5] p-8 flex flex-col justify-between hover:border-[#A99884] transition-colors"
+              >
+                <div>
+                  <div className="w-11 h-11 bg-[#F5F2EC] flex items-center justify-center text-[#89958A] mb-6">
+                    <Icon size={20} strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-serif text-2xl text-[#292D30] mb-3">
+                    {cap.title}
+                  </h3>
+                  <p className="text-sm text-[#525557] font-light leading-relaxed">
+                    {cap.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Software Tools */}
+        <div className="bg-white border border-[#E8E0D5] p-8 md:p-14">
+          <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-2">
+            Technical Tools
+          </div>
+          <h2 className="font-serif text-3xl md:text-4xl text-[#292D30] mb-10">
+            Software Stack
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {SOFTWARE_TOOLS.map((tool) => (
+              <div
+                key={tool.name}
+                className="flex items-start space-x-6 pb-8 border-b border-[#E8E0D5] last:border-b-0 md:last:border-b"
+              >
+                <span className="font-serif text-3xl text-[#A99884]">
+                  {tool.num}
+                </span>
+                <div>
+                  <h3 className="font-serif text-2xl text-[#292D30]">
+                    {tool.name}
+                  </h3>
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-[#89958A] mt-1 mb-2">
+                    {tool.role}
+                  </div>
+                  <p className="text-sm text-[#525557] font-light leading-relaxed">
+                    {tool.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // ============================================================================
+  // PAGE 7: CONTACT
+  // ============================================================================
+  const ContactPage = () => (
+    <div className="bg-[#F5F2EC] py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="max-w-3xl mb-16">
+          <div className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] mb-3">
+            Get in Touch
+          </div>
+          <h1 className="font-serif text-5xl md:text-6xl text-[#292D30] leading-tight mb-4">
+            LET’S CREATE SOMETHING <span className="italic text-[#A99884]">MEANINGFUL.</span>
+          </h1>
+          <p className="text-[#525557] font-light text-lg">
+            Have a project, collaboration, or design opportunity in mind? I would be glad to connect.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Direct Contact Details */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="bg-white border border-[#E8E0D5] p-8 md:p-10 space-y-6">
+              <div>
+                <div className="font-serif text-2xl text-[#292D30]">
+                  {CONTACT_CONFIG.name}
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-[#89958A] mt-1">
+                  {CONTACT_CONFIG.title}
+                </div>
+              </div>
+
+              <div className="space-y-4 pt-4 border-t border-[#E8E0D5]">
+                <a
+                  href={`tel:${CONTACT_CONFIG.phoneRaw}`}
+                  className="flex items-center space-x-4 text-sm text-[#292D30] hover:text-[#89958A] transition-colors"
+                >
+                  <Phone size={18} className="text-[#A99884]" />
+                  <span>{CONTACT_CONFIG.phoneDisplay}</span>
+                </a>
+                <a
+                  href={`mailto:${CONTACT_CONFIG.email}`}
+                  className="flex items-center space-x-4 text-sm text-[#292D30] hover:text-[#89958A] transition-colors"
+                >
+                  <Mail size={18} className="text-[#A99884]" />
+                  <span>{CONTACT_CONFIG.email}</span>
+                </a>
+                <div className="flex items-center space-x-4 text-sm text-[#525557]">
+                  <MapPin size={18} className="text-[#A99884]" />
+                  <span>{CONTACT_CONFIG.location}</span>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-4 space-y-3">
+                <a
+                  href={CONTACT_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center space-x-3 bg-[#292D30] text-[#F5F2EC] text-xs uppercase tracking-[0.2em] py-4 hover:bg-[#89958A] transition-colors"
+                >
+                  <MessageCircle size={16} />
+                  <span>Message on WhatsApp</span>
+                </a>
+                <a
+                  href={CONTACT_CONFIG.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center space-x-3 border border-[#292D30] text-[#292D30] text-xs uppercase tracking-[0.2em] py-4 hover:bg-[#E8E0D5] transition-colors"
+                >
+                  <Send size={15} />
+                  <span>Connect on Telegram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-[#E8E0D5] p-8 md:p-12">
+              {formSubmitted ? (
+                <div className="py-12 text-center space-y-4">
+                  <CheckCircle2 size={44} className="text-[#89958A] mx-auto" />
+                  <h3 className="font-serif text-3xl text-[#292D30]">
+                    Message Received
+                  </h3>
+                  <p className="text-sm text-[#525557] font-light max-w-md mx-auto">
+                    Thank you for reaching out, {formData.name}. Your inquiry has been noted, and you can also reach me directly via WhatsApp or email at {CONTACT_CONFIG.email}.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setFormSubmitted(false);
+                      setFormData({ name: '', email: '', subject: '', message: '' });
+                    }}
+                    className="mt-4 inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] text-[#292D30] border-b border-[#292D30] pb-1"
+                  >
+                    <span>Send Another Message</span>
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleFormSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
+                        Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Your full name"
+                        className="w-full bg-[#F5F2EC]/60 border-b border-[#D6CEC2] focus:border-[#292D30] px-3 py-3 text-sm text-[#292D30] focus:outline-none transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
+                        Email *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="your@email.com"
+                        className="w-full bg-[#F5F2EC]/60 border-b border-[#D6CEC2] focus:border-[#292D30] px-3 py-3 text-sm text-[#292D30] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
+                      Subject
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      placeholder="Project inquiry, collaboration, or opportunity"
+                      className="w-full bg-[#F5F2EC]/60 border-b border-[#D6CEC2] focus:border-[#292D30] px-3 py-3 text-sm text-[#292D30] focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
+                      Message *
+                    </label>
+                    <textarea
+                      required
+                      rows={5}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Tell me about your project or design requirements..."
+                      className="w-full bg-[#F5F2EC]/60 border-b border-[#D6CEC2] focus:border-[#292D30] px-3 py-3 text-sm text-[#292D30] focus:outline-none transition-colors resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center space-x-3 bg-[#292D30] text-[#F5F2EC] text-xs uppercase tracking-[0.2em] px-8 py-4 hover:bg-[#89958A] transition-colors"
+                  >
+                    <span>Send Inquiry</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Fullscreen Lightbox Modal
+  const LightboxModal = () => {
+    if (!lightboxImage) return null;
+    return (
+      <div
+        onClick={() => setLightboxImage(null)}
+        className="fixed inset-0 z-50 bg-[#292D30]/95 backdrop-blur-sm flex items-center justify-center p-6 md:p-12"
+      >
+        <button
+          onClick={() => setLightboxImage(null)}
+          className="absolute top-6 right-6 text-[#F5F2EC] hover:text-[#A99884] p-2 transition-colors"
+          aria-label="Close Preview"
+        >
+          <X size={28} />
+        </button>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="max-w-5xl w-full flex flex-col items-center"
+        >
+          <img
+            src={lightboxImage.src}
+            alt={lightboxImage.label}
+            className="max-h-[80vh] w-auto object-contain shadow-2xl"
+          />
+          {lightboxImage.label && (
+            <p className="text-sm text-[#E8E0D5] mt-5 text-center font-light tracking-wide">
+              {lightboxImage.label}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  // Switch active page
+  const renderPage = () => {
+    switch (activePage) {
+      case 'about':
+        return <AboutPage />;
+      case 'projects':
+        return <ProjectsPage />;
+      case 'project-detail':
+        return <ProjectDetailPage />;
+      case 'interior':
+        return <InteriorPage />;
+      case 'skills':
+        return <SkillsPage />;
+      case 'contact':
+        return <ContactPage />;
+      case 'home':
+      default:
+        return <HomePage />;
+    }
+  };
+
+  return (
+    <div
+      className="min-h-screen flex flex-col bg-[#F5F2EC] text-[#292D30] selection:bg-[#A99884]/30"
+      style={{ fontFamily: "'DM Sans', sans-serif" }}
+    >
+      <style>{`
+        .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+        html { scroll-behavior: smooth; }
+      `}</style>
+      <Header />
+      <main className="flex-1">{renderPage()}</main>
+      <Footer />
+      <LightboxModal />
+    </div>
+  );
+}

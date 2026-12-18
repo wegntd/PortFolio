@@ -1,0 +1,23 @@
+Copy these image files into public/ and preserve their subfolders:
+
+public/images/church/slide04_aerial_daylight.jpg
+public/images/church/slide04_exterior_dusk.jpg
+public/images/church/slide05_elevations_sections.jpg
+public/images/church/slide05_floor_plan.jpg
+public/images/g1-to-g2/slide09_exterior.jpg
+public/images/g1-to-g2/slide10_facade_options.jpg
+public/images/g1-to-g2/slide10_first_floor_plan.jpg
+public/images/g2-adama/slide06_exterior.jpg
+public/images/g2-adama/slide07_lighting_context.jpg
+public/images/g2-adama/slide07_pergola_screen.jpg
+public/images/g2-adama/slide08_floor_plans.jpg
+public/images/interior/slide11_floor_plan.jpg
+public/images/interior/slide12_dining_area.jpg
+public/images/interior/slide12_living_room.jpg
+public/images/interior/slide13_kitchen.jpg
+public/images/interior/slide14_child_bedroom.jpg
+public/images/interior/slide14_master_bedroom.jpg
+public/images/interior/slide15_bathroom.jpg
+public/images/interior/slide15_home_office.jpg
+public/images/interior/slide15_shower_laundry.jpg
+public/images/profile.jpg
