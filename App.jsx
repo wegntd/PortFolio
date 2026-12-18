@@ -31,7 +31,7 @@ import {
  */
 const CONTACT_CONFIG = {
   name: 'WEGENE TADESSE',
-  title: 'ARCHITECTURE & INTERIOR DESIGN',
+  title: 'ARCHITECTURE & INTERIOR DESIGNER',
   phoneDisplay: '+251923678858',
   phoneRaw: '+251923678858',
   email: 'tadessewegene@gmail.com',
