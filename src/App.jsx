@@ -708,9 +708,15 @@ export default function App() {
   // PAGE 1: HOME
   // ============================================================================
    const HomePage = () => (
-    <div className="bg-[#F5F2EC]">
-      {/* Hero Section — Editorial Split Inspired by Reference */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
+    <div>
+      {/* Hero Section — Editorial Split with pg-art.jpg background only here */}
+      <section
+        className="relative bg-cover bg-center bg-no-repeat bg-[#F5F2EC]"
+        style={{ backgroundImage: "url('./images/pg-art.jpg')" }}
+      >
+        {/* Light overlay so your text stays sharp — change /40 to /20 or remove for full strength */}
+        <div className="absolute inset-0 bg-[#F5F2EC]/40 pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
