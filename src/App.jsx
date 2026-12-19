@@ -51,7 +51,7 @@ const PROJECTS_DATA = [
     status: 'Featured Academic Work',
     area: 'Complete Apartment Interior',
     coverImage: './images/interior/slide12_living_room.jpg',
-    coverSlide: 'Slide 12',
+    coverSlide: 'Slide 01',
     overview:
       'A complete residential apartment interior emphasizing warm neutral tones, natural light, curved seating geometry, and functional spatial zoning across social, culinary, private, and utility spaces.',
     concept:
@@ -79,43 +79,43 @@ const PROJECTS_DATA = [
     gallery: [
       {
         label: 'Main Interior Floor Plan & Zoning',
-        space: 'Floor Plan · Slide 11',
+        space: 'Floor Plan · Slide 01',
         src: './images/interior/slide11_floor_plan.jpg',
         isDrawing: true,
       },
       {
         label: 'Living Room — Curved Bouclé Seating & Daylight',
-        space: 'Living Room · Slide 12',
+        space: 'Living Room · Slide 02',
         src: './images/interior/slide12_living_room.jpg',
       },
       {
         label: 'Dining Area & Entryway Partition',
-        space: 'Dining Area · Slide 12',
+        space: 'Dining Area · Slide 03',
         src: './images/interior/slide12_dining_area.jpg',
       },
       {
         label: 'L-Shaped Kitchen & Veined Quartz Breakfast Bar',
-        space: 'Kitchen · Slide 13',
+        space: 'Kitchen · Slide 04',
         src: './images/interior/slide13_kitchen.jpg',
       },
       {
         label: 'Master Bedroom (14 m²) — Fluted Wood Panels',
-        space: 'Master Bedroom · Slide 14',
+        space: 'Master Bedroom · Slide 05',
         src: './images/interior/slide14_master_bedroom.jpg',
       },
       {
         label: 'Children’s Bedroom (5 m²) — Mural & Skylight',
-        space: 'Bedroom · Slide 14',
+        space: 'Bedroom · Slide 06',
         src: './images/interior/slide14_child_bedroom.jpg',
       },
       {
         label: 'Home Office (7 m²) — Backlit Shelving & Desk',
-        space: 'Home Office · Slide 15',
+        space: 'Home Office · Slide 07',
         src: './images/interior/slide15_home_office.jpg',
       },
       {
         label: 'Master & Common Bath — Vanity & Stacked Laundry',
-        space: 'Bathroom · Slide 15',
+        space: 'Bathroom · Slide 08',
         src: './images/interior/slide15_bathroom.jpg',
       },
     ],
@@ -131,7 +131,7 @@ const PROJECTS_DATA = [
     status: 'Competition Entry · Certificate of Recognition',
     area: 'Cruciform Site & Plaza',
     coverImage: './images/church/slide04_exterior_dusk.jpg',
-    coverSlide: 'Slide 04',
+    coverSlide: 'Slide 01',
     overview:
       'A centralized liturgical architectural design exploring cruciform spatial symmetry, arched entrance porticoes, and a prominent drummed dome.',
     concept:
@@ -153,23 +153,23 @@ const PROJECTS_DATA = [
     gallery: [
       {
         label: 'Exterior Dusk Visualization',
-        space: 'Exterior · Slide 04',
+        space: 'Exterior · Slide 01',
         src: './images/church/slide04_exterior_dusk.jpg',
       },
       {
         label: 'Daylight Perspective & Aerial Site',
-        space: 'Aerial · Slide 04',
+        space: 'Aerial · Slide 02',
         src: './images/church/slide04_aerial_daylight.jpg',
       },
       {
         label: 'Architectural Floor Plan',
-        space: 'Drawing · Slide 05',
+        space: 'Drawing · Slide 03',
         src: './images/church/slide05_floor_plan.jpg',
         isDrawing: true,
       },
       {
         label: 'Elevations & Sections (North/South, N-S, W-E)',
-        space: 'Drawing · Slide 05',
+        space: 'Drawing · Slide 04',
         src: './images/church/slide05_elevations_sections.jpg',
         isDrawing: true,
       },
@@ -186,7 +186,7 @@ const PROJECTS_DATA = [
     status: 'Concept, 3D & Drawings',
     area: '100 m² Urban Plot',
     coverImage: './images/g2-adama/slide06_exterior.jpg',
-    coverSlide: 'Slide 06',
+    coverSlide: 'Slide 01',
     overview:
       'Designing an efficient, multi-level family residence on a compact 100 m² urban plot in Adama through clear vertical zoning and articulated balconies.',
     concept:
@@ -208,22 +208,22 @@ const PROJECTS_DATA = [
     gallery: [
       {
         label: 'Primary Exterior Perspective',
-        space: 'Exterior · Slide 06',
+        space: 'Exterior · Slide 01',
         src: './images/g2-adama/slide06_exterior.jpg',
       },
       {
         label: 'Evening Lighting & Street Context Views',
-        space: 'Perspectives · Slide 07',
+        space: 'Perspectives · Slide 02',
         src: './images/g2-adama/slide07_lighting_context.jpg',
       },
       {
         label: 'Decorative Screen & Rooftop Pergola Lounge',
-        space: 'Details · Slide 07',
+        space: 'Details · Slide 03',
         src: './images/g2-adama/slide07_pergola_screen.jpg',
       },
       {
         label: 'Scale 1:50 Floor Plans (Ground, First, Second, Roof)',
-        space: 'Drawings · Slide 08',
+        space: 'Drawings · Slide 04',
         src: './images/g2-adama/slide08_floor_plans.jpg',
         isDrawing: true,
       },
@@ -240,7 +240,7 @@ const PROJECTS_DATA = [
     status: 'Conceptual Client-Driven Proposal',
     area: 'Multi-Unit Plot',
     coverImage: './images/g1-to-g2/slide09_exterior.jpg',
-    coverSlide: 'Slide 09',
+    coverSlide: 'Slide 02',
     overview:
       'Evolving an initial client brief from a single-family G+1 home into a G+2 owner-occupied and rental apartment building to introduce long-term rental income without compromising homeowner privacy.',
     concept:
@@ -261,22 +261,22 @@ const PROJECTS_DATA = [
     gallery: [
       {
         label: 'Proposed G+2 Exterior Massing',
-        space: 'Exterior · Slide 09',
+        space: 'Exterior · Slide 01',
         src: './images/g1-to-g2/slide09_exterior.jpg',
       },
       {
         label: 'First Floor Plan — Rental Units',
-        space: 'Drawing · Slide 10',
+        space: 'Drawing · Slide 02',
         src: './images/g1-to-g2/slide10_first_floor_plan.jpg',
         isDrawing: true,
       },
       {
         label: 'Alternative Façade — Wood Accents & Side Views',
-        space: 'Option Study · Slide 10',
+        space: 'Option Study · Slide 03',
         src: './images/g1-to-g2/slide10_facade_options.jpg',
       },
     ],
-    drawingsNote: 'Includes First Floor Rental Units Plan and Alternative Façade Option Studies from Slide 10.',
+    drawingsNote: 'Includes First Floor Rental Units Plan and Alternative Façade Option Studies from Slide 03.',
   },
 ];
 
@@ -297,7 +297,7 @@ const INTERIOR_GALLERY = [
     id: 'int-1',
     title: 'Living Room — Curved Bouclé Seating',
     category: 'Living Room',
-    slide: 'Slide 12',
+    slide: 'Slide 1',
     caption: '10 m² · Layered warm textiles, sculpted armchairs & floor-to-ceiling daylight',
     image: './images/interior/slide12_living_room.jpg',
     span: 'md:col-span-2 md:row-span-2',
@@ -306,7 +306,7 @@ const INTERIOR_GALLERY = [
     id: 'int-2',
     title: 'Dining Area & Entryway Partition',
     category: 'Dining Area',
-    slide: 'Slide 12',
+    slide: 'Slide 2',
     caption: '8 m² · Vertical timber slats, globe pendants & warm cove lighting',
     image: './images/interior/slide12_dining_area.jpg',
     span: 'md:col-span-1',
@@ -315,7 +315,7 @@ const INTERIOR_GALLERY = [
     id: 'int-3',
     title: 'L-Shaped Kitchen & Breakfast Bar',
     category: 'Kitchen',
-    slide: 'Slide 13',
+    slide: 'Slide 3',
     caption: '6 m² · Light oak cabinetry, veined quartz waterfall counter & LED strips',
     image: './images/interior/slide13_kitchen.jpg',
     span: 'md:col-span-1',
@@ -324,7 +324,7 @@ const INTERIOR_GALLERY = [
     id: 'int-4',
     title: 'Master Bedroom Suite',
     category: 'Master Bedroom',
-    slide: 'Slide 14',
+    slide: 'Slide 4',
     caption: '14 m² · Fluted wood accent panels, upholstered headboard & ring chandelier',
     image: './images/interior/slide14_master_bedroom.jpg',
     span: 'md:col-span-2',
@@ -333,7 +333,7 @@ const INTERIOR_GALLERY = [
     id: 'int-5',
     title: 'Children’s Bedroom',
     category: 'Bedroom',
-    slide: 'Slide 14',
+    slide: 'Slide 5',
     caption: '5 m² · Imaginative themed mural & ceiling skylight',
     image: './images/interior/slide14_child_bedroom.jpg',
     span: 'md:col-span-1',
@@ -342,7 +342,7 @@ const INTERIOR_GALLERY = [
     id: 'int-6',
     title: 'Home Office & Study',
     category: 'Home Office',
-    slide: 'Slide 15',
+    slide: 'Slide 6',
     caption: '7 m² · Built-in backlit shelving & curved oak desk',
     image: './images/interior/slide15_home_office.jpg',
     span: 'md:col-span-1',
@@ -351,7 +351,7 @@ const INTERIOR_GALLERY = [
     id: 'int-7',
     title: 'Master Bath — Vanity & WC Detail',
     category: 'Bathroom',
-    slide: 'Slide 15',
+    slide: 'Slide 7',
     caption: '4 m² · Marble-effect porcelain tiles, floating vanity & concealed lighting',
     image: './images/interior/slide15_bathroom.jpg',
     span: 'md:col-span-1',
@@ -360,7 +360,7 @@ const INTERIOR_GALLERY = [
     id: 'int-8',
     title: 'Common Bath & Stacked Laundry',
     category: 'Bathroom',
-    slide: 'Slide 15',
+    slide: 'Slide 8',
     caption: '2.8 m² · Compact wet-zone efficiency with integrated utility alcove',
     image: './images/interior/slide15_shower_laundry.jpg',
     span: 'md:col-span-1',
@@ -435,6 +435,12 @@ const SOFTWARE_TOOLS = [
     name: 'AutoCAD',
     role: '2D Drafting & Technical Drawings',
     desc: 'Floor plans, elevations, sections, dimensioning, and coordinated drawing sets ready for review.',
+  },
+  {
+    num: '05',
+    name: 'ArchiCAD',
+    role: '3D visualization & BIM',
+    desc: 'Modeling, Schedule and architectural documentation.',
   },
 ];
 
@@ -527,7 +533,7 @@ export default function App() {
             WEGENE TADESSE
           </div>
           <div className="text-[10px] tracking-[0.22em] text-[#89958A] uppercase mt-1">
-            Architecture &amp; Interior
+            Architect &amp; Interior Designer
           </div>
         </button>
 
@@ -702,14 +708,9 @@ export default function App() {
   // PAGE 1: HOME
   // ============================================================================
    const HomePage = () => (
-    <div
-      className="relative bg-cover bg-center bg-no-repeat bg-[#F5F2EC]"
-      style={{ backgroundImage: "url('./images/bg-art.jpg')" }}
-    >
-      {/* Light cream overlay so text stays readable — change /50 to /25 for a bolder image */}
-      <div className="absolute inset-0 bg-[#F5F2EC]/50 pointer-events-none" />
+    <div className="bg-[#F5F2EC]">
       {/* Hero Section — Editorial Split Inspired by Reference */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
@@ -864,7 +865,7 @@ export default function App() {
               <span className="italic text-[#A99884]">Shaping Experiences.</span>
             </h2>
             <p className="text-[#525557] leading-relaxed font-light">
-              I am Wegene Tadesse, an architecture graduate with certified training in interior design. My design approach combines architectural understanding, spatial planning, functionality, and visual refinement.
+              I am Wegene Tadesse, an architecture graduate from DDU and certified with interior design from Hanic Interior design Institute. My design approach combines architectural understanding, spatial planning, functionality, and visual refinement.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               {['3ds Max', 'V-Ray', 'Revit', 'AutoCAD'].map((tool) => (
@@ -935,7 +936,7 @@ export default function App() {
                 Professional Biography
               </h2>
               <p className="text-[#4A4D50] leading-relaxed font-light text-lg">
-                I am Wegene Tadesse, an architecture graduate with certified training in interior design. My design approach combines architectural understanding, spatial planning, functionality, and visual refinement. I am interested in developing spaces that balance practical requirements with aesthetic quality.
+                I am Wegene Tadesse, an architecture graduate from DDU and certified with interior design from Hanic Interior design Institute. My design approach combines architectural understanding, spatial planning, functionality, and visual refinement. I am interested in developing spaces that balance practical requirements with aesthetic quality.
               </p>
               <p className="text-[#4A4D50] leading-relaxed font-light">
                 Through architectural design, interior visualization, space planning, and project coordination, I work to translate client briefs and spatial opportunities into coherent, livable environments supported by clear technical documentation.
@@ -950,7 +951,7 @@ export default function App() {
                 <ul className="space-y-4">
                   <li>
                     <div className="font-serif text-xl text-[#292D30]">
-                      Graduated in Architecture
+                      Graduated bsc in Architecture from DDU
                     </div>
                     <p className="text-sm text-[#525557] font-light mt-1">
                       Architectural planning, building design, spatial organization, and technical documentation.
@@ -958,7 +959,7 @@ export default function App() {
                   </li>
                   <li>
                     <div className="font-serif text-xl text-[#292D30]">
-                      Certified in Interior Design
+                      Certified in Interior Design From Hanic Interior Design Institute
                     </div>
                     <p className="text-sm text-[#525557] font-light mt-1">
                       Space planning, material &amp; finish selection, lighting design, and residential interior visualization.
