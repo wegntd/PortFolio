@@ -185,7 +185,7 @@ const PROJECTS_DATA = [
     location: 'Adama, Ethiopia',
     status: 'Concept, 3D & Drawings',
     area: '100 m² Urban Plot',
-    coverImage: './images/g2-adama/slide06_exterior.jepg',
+    coverImage: './images/g2-adama/slide06_exterior.jpeg',
     coverSlide: 'Slide 06',
     overview:
       'Designing an efficient, multi-level family residence on a compact 100 m² urban plot in Adama through clear vertical zoning and articulated balconies.',
@@ -209,17 +209,17 @@ const PROJECTS_DATA = [
       {
         label: 'Primary Exterior Perspective',
         space: 'Exterior · Slide 06',
-        src: './images/g2-adama/slide06_exterior.jepg',
+        src: './images/g2-adama/slide06_exterior.jpeg',
       },
       {
         label: 'Evening Lighting & Street Context Views',
         space: 'Perspectives · Slide 07',
-        src: './images/g2-adama/slide07_lighting_context.jepg',
+        src: './images/g2-adama/slide07_lighting_context.jpeg',
       },
       {
         label: 'Decorative Screen & Rooftop Pergola Lounge',
         space: 'Details · Slide 07',
-        src: './images/g2-adama/slide07_pergola_screen.jepg',
+        src: './images/g2-adama/slide07_pergola_screen.jpeg',
       },
       {
         label: 'Scale 1:50 Floor Plans (Ground, First, Second, Roof)',
@@ -239,7 +239,7 @@ const PROJECTS_DATA = [
     location: 'Urban Residential Site',
     status: 'Conceptual Client-Driven Proposal',
     area: 'Multi-Unit Plot',
-    coverImage: './images/g1-to-g2/slide09_exterior.jepg',
+    coverImage: './images/g1-to-g2/slide09_exterior.jpeg',
     coverSlide: 'Slide 09',
     overview:
       'Evolving an initial client brief from a single-family G+1 home into a G+2 owner-occupied and rental apartment building to introduce long-term rental income without compromising homeowner privacy.',
@@ -262,7 +262,7 @@ const PROJECTS_DATA = [
       {
         label: 'Proposed G+2 Exterior Massing',
         space: 'Exterior · Slide 09',
-        src: './images/g1-to-g2/slide09_exterior.jepg',
+        src: './images/g1-to-g2/slide09_exterior.jpeg',
       },
       {
         label: 'First Floor Plan — Rental Units',
@@ -273,7 +273,7 @@ const PROJECTS_DATA = [
       {
         label: 'Alternative Façade — Wood Accents & Side Views',
         space: 'Option Study · Slide 10',
-        src: './images/g1-to-g2/slide10_facade_options.jepg',
+        src: './images/g1-to-g2/slide10_facade_options.jpeg',
       },
     ],
     drawingsNote: 'Includes First Floor Rental Units Plan and Alternative Façade Option Studies from Slide 10.',
