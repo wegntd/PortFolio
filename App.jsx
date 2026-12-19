@@ -130,7 +130,7 @@ const PROJECTS_DATA = [
     location: 'Ethiopia',
     status: 'Competition Entry · Certificate of Recognition',
     area: 'Cruciform Site & Plaza',
-    coverImage: './images/church/slide04_exterior_dusk.jpg',
+    coverImage: './images/church/slide04_exterior_render.jpg',
     coverSlide: 'Slide 04',
     overview:
       'A centralized liturgical architectural design exploring cruciform spatial symmetry, arched entrance porticoes, and a prominent drummed dome.',
