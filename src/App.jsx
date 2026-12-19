@@ -31,7 +31,7 @@ import {
  */
 const CONTACT_CONFIG = {
   name: 'WEGENE TADESSE',
-  title: 'ARCHITECTURE & INTERIOR DESIGN',
+  title: 'ARCHITECTURE & INTERIOR DESIGNER',
   phoneDisplay: '+251923678858',
   phoneRaw: '+251923678858',
   email: 'tadessewegene@gmail.com',
@@ -701,10 +701,15 @@ export default function App() {
   // ============================================================================
   // PAGE 1: HOME
   // ============================================================================
-  const HomePage = () => (
-    <div className="bg-[#F5F2EC]">
+   const HomePage = () => (
+    <div
+      className="relative bg-cover bg-center bg-no-repeat bg-[#F5F2EC]"
+      style={{ backgroundImage: "url('./images/bg-art.jpg')" }}
+    >
+      {/* Light cream overlay so text stays readable — change /50 to /25 for a bolder image */}
+      <div className="absolute inset-0 bg-[#F5F2EC]/50 pointer-events-none" />
       {/* Hero Section — Editorial Split Inspired by Reference */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
+      <section className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-20 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
