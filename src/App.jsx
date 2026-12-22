@@ -721,8 +721,8 @@ export default function App() {
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
             <div className="flex items-center space-x-3">
-              <span className="w-8 h-px bg-[#89958A]" />
-              <span className="text-[11px] uppercase tracking-[0.24em] text-[#f5bb69] font-medium">
+              <span className="w-8 h-px bg-[#f5bb69]" />
+              <span className="text-[12px] uppercase tracking-[0.24em] text-[#f5bb69] font-medium">
                 {CONTACT_CONFIG.title}
               </span>
             </div>
@@ -770,7 +770,7 @@ export default function App() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#292D30]/85 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[#F5F2EC]">
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.24em] text-[#e38414] mb-1">
+                  <div className="text-[11px] uppercase tracking-[0.24em] text-[#f5bb69] mb-1">
                     Founder &amp; Designer
                   </div>
                   <div className="font-serif text-2xl md:text-3xl leading-none">
