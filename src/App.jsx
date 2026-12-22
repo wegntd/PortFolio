@@ -722,7 +722,7 @@ export default function App() {
           <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
             <div className="flex items-center space-x-3">
               <span className="w-8 h-px bg-[#89958A]" />
-              <span className="text-[11px] uppercase tracking-[0.24em] text-[#89958A] font-medium">
+              <span className="text-[11px] uppercase tracking-[0.24em] text-[#f5bb69] font-medium">
                 {CONTACT_CONFIG.title}
               </span>
             </div>
@@ -731,12 +731,12 @@ export default function App() {
               <h1 className="font-serif text-5xl sm:text-6xl xl:text-7xl font-normal tracking-tight text-[#292D30] leading-[1.03]">
                 {CONTACT_CONFIG.name}
               </h1>
-              <p className="font-serif italic text-2xl sm:text-3xl text-[#A99884]">
+              <p className="font-serif italic text-2xl sm:text-3xl text-[#ffffff]">
                 Spaces shaped with intention.
               </p>
             </div>
 
-            <p className="text-base text-[#525557] leading-relaxed max-w-lg font-light">
+            <p className="text-base text-[#030303] leading-relaxed max-w-lg font-light">
               “Creating thoughtful spaces through architectural vision, functional planning, and refined interior design.”
             </p>
 
@@ -770,7 +770,7 @@ export default function App() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#292D30]/85 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[#F5F2EC]">
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.24em] text-[#A99884] mb-1">
+                  <div className="text-[10px] uppercase tracking-[0.24em] text-[#e38414] mb-1">
                     Founder &amp; Designer
                   </div>
                   <div className="font-serif text-2xl md:text-3xl leading-none">
@@ -822,7 +822,7 @@ export default function App() {
                 onClick={() => navigateTo('project-detail', project)}
                 className="group cursor-pointer flex flex-col bg-[#F5F2EC] border border-[#E8E0D5] overflow-hidden"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#E8E0D5]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#f7e7d0]">
                   <OriginalSlideImage
                     src={project.coverImage}
                     alt={project.title}
@@ -857,7 +857,7 @@ export default function App() {
           <div className="lg:col-span-6">
             <div className="aspect-[16/11] bg-[#E8E0D5] overflow-hidden">
               <OriginalSlideImage
-                src="./images/interior/slide12_dining_area.jpg"
+                src="./images/interior/lrm.jpg"
                 alt="Interior Design Spatial Quality"
                 slideLabel="Original PPTX · Slide 12"
               />
