@@ -1623,24 +1623,30 @@ export default function App() {
     );
   };
 
-  // Switch active page
+   // Switch active page
   const renderPage = () => {
     switch (activePage) {
       case 'about':
-        return <AboutPage />;
+        return AboutPage();
+
       case 'projects':
-        return <ProjectsPage />;
+        return ProjectsPage();
+
       case 'project-detail':
-        return <ProjectDetailPage />;
+        return ProjectDetailPage();
+
       case 'interior':
-        return <InteriorPage />;
+        return InteriorPage();
+
       case 'skills':
-        return <SkillsPage />;
+        return SkillsPage();
+
       case 'contact':
-        return <ContactPage />;
+        return ContactPage();
+
       case 'home':
       default:
-        return <HomePage />;
+        return HomePage();
     }
   };
 
@@ -1660,14 +1666,4 @@ export default function App() {
     </div>
   );
 }
-case 'contact':
-        return (
-          <ContactPage
-            formData={formData}
-            setFormData={setFormData}
-            formSubmitted={formSubmitted}
-            setFormSubmitted={setFormSubmitted}
-            handleFormSubmit={handleFormSubmit}
-            handleSendWhatsApp={handleSendWhatsApp}
-          />
-        );
+
