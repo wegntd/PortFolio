@@ -1519,8 +1519,8 @@ export default function App() {
                 <form onSubmit={handleFormSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
-                        Name *
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-[#0a0a0a] mb-2">
+                        Name <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="text"
@@ -1532,8 +1532,8 @@ export default function App() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
-                        Email *
+                      <label className="block text-[10px] uppercase tracking-[0.2em] text-[#0a0a0a] mb-2">
+                        Email <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="email"
@@ -1547,7 +1547,7 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-[#0a0a0a] mb-2">
                       Subject
                     </label>
                     <input
@@ -1560,9 +1560,9 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-[#89958A] mb-2">
-                      Message *
-                    </label>
+                    <label className="block text-[10px] uppercase tracking-[0.2em] text-[#0a0a0a] mb-2">
+                     Message <span className="text-red-600">*</span>
+                      </label>
                     <textarea
                       required
                       rows={5}
