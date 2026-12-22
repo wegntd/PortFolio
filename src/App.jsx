@@ -1660,3 +1660,14 @@ export default function App() {
     </div>
   );
 }
+case 'contact':
+        return (
+          <ContactPage
+            formData={formData}
+            setFormData={setFormData}
+            formSubmitted={formSubmitted}
+            setFormSubmitted={setFormSubmitted}
+            handleFormSubmit={handleFormSubmit}
+            handleSendWhatsApp={handleSendWhatsApp}
+          />
+        );
