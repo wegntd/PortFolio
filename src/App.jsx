@@ -1663,7 +1663,211 @@ export default function App() {
       <main className="flex-1">{renderPage()}</main>
       <Footer />
       <LightboxModal />
+      <PortfolioAssistant />
     </div>
+  );
+}
+// Floating AI Portfolio Assistant Chatbot powered by Gemini API
+function PortfolioAssistant() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      role: 'assistant',
+      text: "Hello! I'm Wegene's portfolio assistant. Ask me about his architecture projects, interior design work, software skills (3ds Max, V-Ray, Revit, AutoCAD, ArchiCAD), or how to get in touch.",
+    },
+  ]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = React.useRef(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isOpen]);
+
+  const sendMessage = async (textToSend) => {
+    const query = (textToSend ?? input).trim();
+    if (!query || isLoading) return;
+
+    const updatedMessages = [...messages, { role: 'user', text: query }];
+    setMessages(updatedMessages);
+    setInput('');
+    setIsLoading(true);
+
+    const systemPrompt = `You are a polite, concise, and knowledgeable AI assistant on the portfolio website of Wegene Tadesse, an Architecture & Interior Designer based in Addis Ababa, Ethiopia.
+Key facts you know:
+- Name: Wegene Tadesse
+- Title: Architecture & Interior Designer
+- Location: Addis Ababa, Ethiopia
+- Contact: Email ${CONTACT_CONFIG.email}, Phone/WhatsApp ${CONTACT_CONFIG.phoneDisplay}, Telegram ${CONTACT_CONFIG.telegramUrl}
+- Software & Tools: Autodesk 3ds Max, V-Ray, Autodesk Revit, AutoCAD, ArchiCAD.
+- Featured Projects: Residential Interior Design (Final Course Project), Church Architectural Design (Competition Entry · Certificate of Recognition), G+2 Residential Building in Adama, and G+1 to G+2 Development Proposal.
+Keep answers warm, brief (2–4 sentences), and encourage visitors to explore the Projects/Interior Design pages or reach out via WhatsApp/Email for inquiries.`;
+
+    const apiKey = '';
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    const payload = {
+      contents: updatedMessages.map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.text }],
+      })),
+      systemInstruction: {
+        parts: [{ text: systemPrompt }],
+      },
+    };
+
+    try {
+      let response;
+      const delays = [1000, 2000, 4000];
+      for (let i = 0; i <= delays.length; i++) {
+        response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (response.ok || i === delays.length) break;
+        await new Promise((res) => setTimeout(res, delays[i]));
+      }
+
+      if (!response.ok) throw new Error('API request failed');
+      const result = await response.json();
+      const reply =
+        result?.candidates?.[0]?.content?.parts?.[0]?.text ||
+        "I couldn't generate a response right now. Feel free to reach Wegene directly via WhatsApp or email!";
+
+      setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: `Sorry, I'm having trouble connecting right now. You can message Wegene directly on WhatsApp (${CONTACT_CONFIG.phoneDisplay}) or email ${CONTACT_CONFIG.email}.`,
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const quickPrompts = [
+    'What software does he use?',
+    'Tell me about his interior design',
+    'How can I contact Wegene?',
+  ];
+
+  return (
+    <>
+      {/* Floating Chat Toggle Button */}
+      <button
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label="Toggle AI Portfolio Assistant"
+        className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-[#292D30] text-[#F5F2EC] border border-[#A99884]/60 px-5 py-3.5 rounded-full shadow-2xl hover:bg-[#89958A] hover:-translate-y-0.5 transition-all duration-300"
+      >
+        {isOpen ? (
+          <>
+            <X size={18} />
+            <span className="text-xs uppercase tracking-[0.18em]">Close</span>
+          </>
+        ) : (
+          <>
+            <Sparkles size={16} className="text-[#A99884]" />
+            <span className="text-xs uppercase tracking-[0.18em]">Ask AI</span>
+          </>
+        )}
+      </button>
+
+      {/* Chat Window */}
+      {isOpen && (
+        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-sm bg-[#F5F2EC] border border-[#D6CEC2] rounded-sm shadow-2xl flex flex-col overflow-hidden max-h-[520px]">
+          {/* Header */}
+          <div className="bg-[#292D30] text-[#F5F2EC] px-5 py-4 flex items-center justify-between border-b border-[#3E4347]">
+            <div>
+              <div className="font-serif text-xl leading-none flex items-center space-x-2">
+                <span>Portfolio Assistant</span>
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.2em] text-[#A99884] mt-1">
+                Powered by Gemini AI
+              </div>
+            </div>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="text-[#D6CEC2] hover:text-[#F5F2EC] p-1"
+              aria-label="Close Chat"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {/* Messages */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F5F2EC]">
+            {messages.map((msg, idx) => (
+              <div
+                key={idx}
+                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] px-4 py-2.5 text-sm leading-relaxed rounded-sm ${
+                    msg.role === 'user'
+                      ? 'bg-[#292D30] text-[#F5F2EC]'
+                      : 'bg-white border border-[#E8E0D5] text-[#292D30] font-light'
+                  }`}
+                >
+                  {msg.text}
+                </div>
+              </div>
+            ))}
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="bg-white border border-[#E8E0D5] text-[#89958A] text-xs px-4 py-2.5 rounded-sm tracking-widest uppercase">
+                  Thinking...
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Quick Prompts */}
+          {messages.length <= 2 && (
+            <div className="px-4 py-2 bg-[#F5F2EC] border-t border-[#E8E0D5] flex flex-wrap gap-1.5">
+              {quickPrompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  onClick={() => sendMessage(prompt)}
+                  className="text-[10px] uppercase tracking-[0.1em] px-2.5 py-1.5 bg-white border border-[#D6CEC2] text-[#292D30] hover:border-[#292D30] hover:bg-[#E8E0D5]/50 transition-colors rounded-sm"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Input Form */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendMessage();
+            }}
+            className="p-3 bg-white border-t border-[#E8E0D5] flex items-center space-x-2"
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask about projects, skills, contact..."
+              className="flex-1 bg-[#F5F2EC]/70 border border-[#D6CEC2] focus:border-[#292D30] px-3 py-2 text-sm text-[#292D30] focus:outline-none rounded-sm"
+            />
+            <button
+              type="submit"
+              disabled={isLoading || !input.trim()}
+              aria-label="Send Message"
+              className="bg-[#292D30] text-[#F5F2EC] p-2.5 rounded-sm hover:bg-[#89958A] disabled:opacity-40 transition-colors"
+            >
+              <Send size={15} />
+            </button>
+          </form>
+        </div>
+      )}
+    </>
   );
 }
 
