@@ -1714,7 +1714,7 @@ function PortfolioAssistant() {
     return `I can help with questions about Wegene's skills, software tools (3ds Max, V-Ray, Revit, AutoCAD, ArchiCAD), architecture & interior projects, or contact details. For specific inquiries, reach him on WhatsApp (${CONTACT_CONFIG.phoneDisplay}) or email ${CONTACT_CONFIG.email}.`;
   };
 
-  const sendMessage = (textToSend) => {
+  const sendMessage = async (textToSend) => {
     const query = (textToSend ?? input).trim();
     if (!query || isLoading) return;
 
@@ -1723,11 +1723,24 @@ function PortfolioAssistant() {
     setInput('');
     setIsLoading(true);
 
-    setTimeout(() => {
-      const reply = getLocalReply(query);
+    try {
+      const response = await fetch('https://port-folio-puce-nine.vercel.app/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: updatedMessages }),
+      });
+
+      if (!response.ok) throw new Error('Backend error');
+      const data = await response.json();
+      const reply = data?.reply || getLocalReply(query);
+
       setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
+    } catch {
+      const fallbackReply = getLocalReply(query);
+      setMessages((prev) => [...prev, { role: 'assistant', text: fallbackReply }]);
+    } finally {
       setIsLoading(false);
-    }, 350);
+    }
   };
 
   const quickPrompts = [
