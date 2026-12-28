@@ -1724,7 +1724,7 @@ function PortfolioAssistant() {
     setIsLoading(true);
 
     try {
-      const response = await fetch('https://port-folio-puce-nine.vercel.app/api/chat', {
+      const response = await fetch('https://port-folio-lmdh5f6n6-self-7f2a.vercel.app/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: updatedMessages }),
