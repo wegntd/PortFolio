@@ -1813,4 +1813,3 @@ return ( <> {/* Floating Chat Toggle Button */} <button onClick={() => setIsOpen
   )}
 </>
   );
-}
