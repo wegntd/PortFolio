@@ -230,9 +230,57 @@ const PROJECTS_DATA = [
     ],
     drawingsNote: 'Includes Scale 1:50 Ground Floor, First Floor, Second Floor, and Roof Plans from Slide 08.',
   },
+    {
+    id: 'g2-residence building-adama',
+    number: '03',
+    title: 'G+2 Residential Building, Adama',
+    subtitle: 'Efficient Multi-Level Residence',
+    category: 'Residential Architecture',
+    location: 'Adama, Ethiopia',
+    status: 'Concept, 3D & Drawings',
+    area: '100 m² Urban Plot',
+    coverImage: './images/residential_exteriror.jpg',
+    coverSlide: 'Slide 01',
+    overview:
+      'Designing an efficient, multi-level family residence on a compact 100 m² urban plot in Adama through clear vertical zoning and articulated balconies.',
+    concept:
+      'Articulated roof projections create classical shading.',
+    brief:
+      'Maximize space, harsh light break, and preserve backyard service building.',
+    spacePlanning: [
+      { room: 'Ground Floor', area: 'Living, Dining, Kitchen, Parking' },
+      { room: 'First Floor', area: 'Master Suite, Bedrooms, Balconies' },
+      { room: 'Second Floor', area: 'Family/Pray Room & common spaces' },
+      { room: 'Roof Level', area: 'classical roof style' },
+    ],
+    contribution: [
+      'Complete vertical space planning across G+2 and roof levels',
+      'Scale 1:50 architectural floor plans in AutoCAD',
+      'Façade articulation, and detailing',
+      'Daytime, evening lighting, and street context 3D views',
+    ],
+    gallery: [
+      {
+        label: 'Primary Exterior Perspective',
+        space: 'Exterior · Slide 01',
+        src: './images/residential_bird.jpg',
+      },
+      {
+        label: 'Street Context Views',
+        space: 'Perspectives · Slide 02',
+        src: './images/residential_exteriror.jpg',
+      },
+      {
+        label: '3D view',
+        space: 'Details · Slide 03',
+        src: './images/residence_3d.jpg',
+      },
+      ],
+    drawingsNote: 'Includes Ground Floor, First Floor, Second Floor, and Roof Plans.',
+  },
   {
     id: 'g1-to-g2-development',
-    number: '03',
+    number: '04',
     title: 'G+1 to G+2 Development Proposal',
     subtitle: 'Mixed Owner-Occupied & Rental Residential',
     category: 'Residential Design Development',
