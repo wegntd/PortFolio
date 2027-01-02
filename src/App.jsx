@@ -1899,7 +1899,7 @@ function PortfolioAssistant() {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Toggle AI Portfolio Assistant"
-        className="fixed bottom-6 left-6 z-50 flex items-center space-x-2.5 bg-[#292D30] text-[#F5F2EC] border border-[#A99884]/60 px-5 py-3.5 rounded-full shadow-2xl hover:bg-[#89958A] hover:-translate-y-0.5 transition-all duration-300"
+        className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-[#292D30] text-[#F5F2EC] border border-[#A99884]/60 px-5 py-3.5 rounded-full shadow-2xl hover:bg-[#89958A] hover:-translate-y-0.5 transition-all duration-300"
       >
         {isOpen ? (
           <>
@@ -1915,7 +1915,7 @@ function PortfolioAssistant() {
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-24 left-6 z-50 w-[calc(100vw-3rem)] max-w-sm bg-[#F5F2EC] border border-[#D6CEC2] rounded-sm shadow-2xl flex flex-col overflow-hidden max-h-[520px]">
+        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-sm bg-[#F5F2EC] border border-[#D6CEC2] rounded-sm shadow-2xl flex flex-col overflow-hidden max-h-[520px]">
           <div className="bg-[#292D30] text-[#F5F2EC] px-5 py-4 flex items-center justify-between border-b border-[#3E4347]">
             <div>
               <div className="font-serif text-xl leading-none flex items-center space-x-2">
