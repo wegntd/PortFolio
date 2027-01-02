@@ -509,6 +509,42 @@ const SOFTWARE_TOOLS = [
     role: '3D visualization & BIM',
     desc: 'Modeling, Schedule and architectural documentation.',
   },
+  {
+    num: '06',
+    name: 'Ms Word',
+    role: 'Document',
+    desc: 'lettering and Document preparation.',
+  },
+  {
+    num: '07',
+    name: 'Ms PowerPoint',
+    role: 'Presentation',
+    desc: 'Presentating project, analysis and case studies.',
+  },
+  {
+    num: '08',
+    name: 'Ms Access',
+    role: 'Database',
+    desc: 'database building, form, table, record report.',
+  },
+  {
+    num: '09',
+    name: 'Spreadsheet',
+    role: 'Data & Analysis',
+    desc: 'Data analysts and turn raw numbers into process or revenue recommendations.',
+  },
+  {
+    num: '10',
+    name: 'Photoshop',
+    role: 'Raster graphics',
+    desc: 'create, edit, and manipulate digital images across design, photography, and 3D workflows.',
+  },
+  {
+    num: '11',
+    name: 'Illustrator',
+    role: 'visual artist',
+    desc: 'clarify, narrate, or elevate ideas across print, digital, and physical products.',
+  },
 ];
 
 const NAV_ITEMS = [
