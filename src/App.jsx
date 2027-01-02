@@ -39,7 +39,14 @@ const CONTACT_CONFIG = {
   telegramUrl: 'https://t.me/+251923678858',
   location: 'Addis Ababa, Ethiopia',
 };
-
+// A platform with empty quotes stays hidden on the website.
+const SOCIAL_LINKS = [
+  { name: 'Facebook', url: 'https://www.facebook.com/wegn.td.5' },
+  { name: 'Instagram', url: 'https://www.instagram.com/wegene188' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@wegntd' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@wegntd' },
+  { name: 'Ye-Buna', url: 'https://ye-buna.com/wegntd' },
+].filter((s) => s.url);
 const PROJECTS_DATA = [
   {
     id: 'interior-final-project',
