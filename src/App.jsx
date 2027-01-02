@@ -234,10 +234,10 @@ const PROJECTS_DATA = [
     id: 'g2-residence building-adama',
     number: '03',
     title: 'G+2 Residential Building, Adama',
-    subtitle: 'Efficient Multi-Level Residence',
+    subtitle: 'Efficient multi-story family Residence',
     category: 'Residential Architecture',
     location: 'Adama, Ethiopia',
-    status: 'Concept, 3D & Drawings',
+    status: 'constructed',
     area: '100 m² Urban Plot',
     coverImage: './images/residential_exteriror.jpg',
     coverSlide: 'Slide 01',
@@ -254,11 +254,10 @@ const PROJECTS_DATA = [
       { room: 'Roof Level', area: 'classical roof style' },
     ],
     contribution: [
-      'Complete vertical space planning across G+2 and roof levels',
-      'Scale 1:50 architectural floor plans in AutoCAD',
+      'Complete vertical space planning',
       'Façade articulation, and detailing',
-      'Daytime, evening lighting, and street context 3D views',
-    ],
+      'conceptualize roof styling as client need',
+          ],
     gallery: [
       {
         label: 'Primary Exterior Perspective',
@@ -275,8 +274,18 @@ const PROJECTS_DATA = [
         space: 'Details · Slide 03',
         src: './images/residence_3d.jpg',
       },
+       {
+        label: 'under construction view',
+        space: 'Details · Slide 04',
+        src: './images/residence_underconstruction.jpg',
+      },
+       {
+        label: 'under construction',
+        space: 'Details · Slide 05',
+        src: './images/under_construction.jpg',
+      },
       ],
-    drawingsNote: 'Includes Ground Floor, First Floor, Second Floor, and Roof Plans.',
+    drawingsNote: 'Includes rendering and architectural documents.',
   },
   {
     id: 'g1-to-g2-development',
